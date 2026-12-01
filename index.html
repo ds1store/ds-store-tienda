@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DS Store | Tecnología Premium & Luxury Audio</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fuentes Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+    <!-- Iconos Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        ds: {
+                            black: '#08080A',
+                            surface: '#121216',
+                            gold: '#D4AF37',
+                            goldLight: '#F3E5AB',
+                            goldDark: '#AA8220',
+                            muted: '#9CA3AF'
+                        }
+                    },
+                    borderRadius: {
+                        '4xl': '2rem',
+                        '5xl': '2.75rem',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        html, body, button, a, input, textarea, select, label {
+            touch-action: manipulation;
+        }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: clip;
+        }
+
+        body {
+            background-color: #08080A;
+            color: #F9FAFB;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .gold-orb {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(110px);
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.22;
+        }
+
+        .hero-luxury-bg {
+            background:
+                radial-gradient(circle at 50% 25%, rgba(212, 175, 55, 0.22) 0%, rgba(170, 130, 32, 0.08) 38%, rgba(8, 8, 10, 0) 72%),
+                linear-gradient(180deg, #0D0C0A 0%, #08080A 100%);
+        }
+
+        .liquid-glass-dark {
+            background: rgba(16, 16, 22, 0.56);
+            backdrop-filter: blur(36px) saturate(200%) brightness(1.08);
+            -webkit-backdrop-filter: blur(36px) saturate(200%) brightness(1.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow:
+                0 20px 42px -14px rgba(0, 0, 0, 0.52),
+                0 0 0 1px rgba(212, 175, 55, 0.26),
+                inset 0 1px 1px rgba(255, 255, 255, 0.28),
+                inset 0 -1px 0.5px rgba(212, 175, 55, 0.16);
+        }
+
+        .product-glass-card {
+            background: linear-gradient(160deg, rgba(30, 30, 40, 0.55) 0%, rgba(14, 14, 19, 0.42) 100%);
+            backdrop-filter: blur(32px) saturate(195%) brightness(1.06);
+            -webkit-backdrop-filter: blur(32px) saturate(195%) brightness(1.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow:
+                0 18px 36px -14px rgba(0, 0, 0, 0.48),
+                0 0 0 1px rgba(212, 175, 55, 0.2),
+                inset 0 1px 1px rgba(255, 255, 255, 0.24),
+                inset 0 -1px 0.5px rgba(212, 175, 55, 0.1);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+        }
+
+        .product-glass-card:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(160deg, rgba(40, 40, 52, 0.65) 0%, rgba(18, 18, 24, 0.5) 100%);
+            border-color: rgba(212, 175, 55, 0.46);
+        }
+
+        .gold-text-gradient {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA8220 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-btn-gradient {
+            background: linear-gradient(135deg, #E5C158 0%, #D4AF37 50%, #B58E26 100%);
+            color: #08080A;
+            box-shadow:
+                0 12px 28px -5px rgba(212, 175, 55, 0.38),
+                inset 0 1px 1px rgba(255, 255, 255, 0.65);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .gold-btn-gradient:hover {
+            filter: brightness(1.08);
+            transform: scale(1.02);
+        }
+
+        .gold-outline-btn {
+            background: rgba(212, 175, 55, 0.06);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1.5px solid rgba(212, 175, 55, 0.65);
+            color: #F3E5AB;
+            box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.6);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .gold-outline-btn:hover {
+            background: rgba(212, 175, 55, 0.16);
+            border-color: #F3E5AB;
+            transform: scale(1.02);
+        }
+
+        @keyframes dsLogoSideSwing {
+            0%, 100% {
+                transform: translateX(-8px) rotate(-2deg);
+            }
+            50% {
+                transform: translateX(8px) rotate(2deg);
+            }
+        }
+
+        .ds-logo-side-swing {
+            animation: dsLogoSideSwing 3.2s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        @keyframes dsMenuPop {
+            0% {
+                opacity: 0;
+                transform: translateY(-8px) scale(0.96);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .ds-menu-dropdown {
+            animation: dsMenuPop 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            transform-origin: top left;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-ds-gold selection:text-ds-black">
+
+    <!-- Luces ambientales doradas -->
+    <div class="gold-orb w-80 h-80 sm:w-[480px] sm:h-[480px] bg-ds-gold -top-24 -left-24"></div>
+    <div class="gold-orb w-96 h-96 sm:w-[550px] sm:h-[550px] bg-amber-600 top-1/2 -right-32"></div>
+    <div class="gold-orb w-72 h-72 sm:w-[400px] sm:h-[400px] bg-ds-gold bottom-0 left-1/4"></div>
+
+    <!-- Notificación Toast -->
+    <div id="toast" class="fixed top-24 left-1/2 -translate-x-1/2 z-[110] pointer-events-none transition-all duration-300 opacity-0 -translate-y-4 w-[90%] max-w-sm">
+        <div class="liquid-glass-dark rounded-full px-5 py-2 border border-ds-gold/45 shadow-2xl flex items-center justify-center">
+            <span id="toast-msg" class="text-xs sm:text-sm font-medium text-white text-center truncate">Listo</span>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         BARRA SUPERIOR FLOTANTE
+         ========================================================================== -->
+    <header class="fixed top-2.5 sm:top-3 left-0 right-0 z-40 px-2.5 sm:px-6">
+        <nav class="max-w-5xl mx-auto liquid-glass-dark rounded-full px-3 sm:px-6 py-2 sm:py-3 flex items-center justify-between gap-2">
+            <button type="button" onclick="showView('inicio')" class="flex items-center gap-2.5 sm:gap-3 text-left focus:outline-none min-w-0">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-full p-0.5 bg-gradient-to-tr from-ds-goldDark via-ds-goldLight to-ds-gold shadow-lg flex-shrink-0 overflow-hidden">
+                    <div class="w-full h-full rounded-full bg-ds-black flex flex-col items-center justify-center text-ds-gold">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                            <path d="M2 18h20M4 15l2-9 6 4 6-4 2 9H4z" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="6" cy="5" r="1" fill="currentColor"/>
+                            <circle cx="12" cy="4" r="1" fill="currentColor"/>
+                            <circle cx="18" cy="5" r="1" fill="currentColor"/>
+                        </svg>
+                        <span class="text-[7px] sm:text-[8px] font-serif font-bold tracking-widest leading-none mt-0.5">DS</span>
+                    </div>
+                </div>
+                <div class="min-w-0">
+                    <span id="header-store-name" class="block font-serif text-sm sm:text-lg font-semibold tracking-wide gold-text-gradient leading-tight truncate">
+                        DS Store
+                    </span>
+                    <span id="header-store-tagline" class="block text-[9px] sm:text-xs text-ds-muted font-light truncate">
+                        Luxury & Exclusive Tech
+                    </span>
+                </div>
+            </button>
+
+            <div class="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
+                <!-- Botón tuerca para ingresar al PIN de administrador -->
+                <button
+                    type="button"
+                    id="header-admin-btn"
+                    onclick="openPinModal()"
+                    title="Panel Administrador"
+                    class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/5 hover:bg-white/10 border border-ds-gold/25 flex items-center justify-center text-ds-goldLight transition-all">
+                    <i data-lucide="settings" class="w-4 h-4"></i>
+                </button>
+
+                <button
+                    type="button"
+                    onclick="openOrderModal()"
+                    class="relative flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-full bg-white/10 hover:bg-white/15 border border-ds-gold/40 text-white transition-all">
+                    <i data-lucide="shopping-bag" class="w-4 h-4 sm:w-5 sm:h-5 text-ds-gold"></i>
+                    <span class="text-xs font-medium hidden sm:inline">Carrito</span>
+                    <span id="header-cart-count" class="min-w-[20px] h-[20px] sm:min-w-[22px] sm:h-[22px] px-1.5 rounded-full gold-btn-gradient text-[10px] sm:text-[11px] font-bold flex items-center justify-center">
+                        0
+                    </span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ==========================================================================
+         PRIMERA VISTA: INICIO
+         ========================================================================== -->
+    <section id="inicio" class="hero-luxury-bg relative z-10 flex-1 flex flex-col items-center justify-center text-center px-4 sm:px-6 pt-20 sm:pt-24 pb-10">
+        <div class="max-w-2xl w-full mx-auto flex flex-col items-center space-y-3.5 sm:space-y-5">
+            <div class="relative ds-logo-side-swing">
+                <div class="absolute inset-0 rounded-full bg-ds-gold/25 blur-xl scale-105"></div>
+                <div class="relative w-20 h-20 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-tr from-ds-goldDark via-ds-goldLight to-ds-gold shadow-2xl overflow-hidden">
+                    <div class="w-full h-full rounded-full bg-ds-black flex flex-col items-center justify-center text-ds-gold">
+                        <svg class="w-8 h-8 sm:w-12 sm:h-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M2 18h20M4 15l2-9 6 4 6-4 2 9H4z" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="6" cy="5" r="1" fill="currentColor"/>
+                            <circle cx="12" cy="4" r="1" fill="currentColor"/>
+                            <circle cx="18" cy="5" r="1" fill="currentColor"/>
+                        </svg>
+                        <span class="text-[8px] sm:text-xs font-serif font-bold tracking-[0.08em] sm:tracking-[0.2em] leading-none mt-1 whitespace-nowrap">DS STORE</span>
+                    </div>
+                </div>
+            </div>
+
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ds-gold/10 border border-ds-gold/30 text-[10px] sm:text-xs font-medium text-ds-goldLight tracking-[0.14em] sm:tracking-[0.18em] uppercase max-w-full">
+                <i data-lucide="sparkles" class="w-3 h-3 text-ds-gold flex-shrink-0"></i>
+                <span class="truncate">Luxury & Exclusive Tech</span>
+            </span>
+
+            <h1 class="text-[22px] sm:text-5xl font-serif font-bold tracking-tight leading-[1.15] gold-text-gradient uppercase px-1 max-w-[22rem] sm:max-w-none">
+                TECNOLOGÍA PREMIUM PARA TI
+            </h1>
+
+            <p class="text-xs sm:text-base text-gray-300 font-light max-w-md leading-relaxed px-1">
+                Audífonos de lujo, envíos seguros a <strong class="text-ds-goldLight font-medium">TODO ECUADOR</strong>, retiro sin costo adicional
+            </p>
+
+            <div class="w-full max-w-xl flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3 pt-1">
+                <button
+                    type="button"
+                    onclick="showView('tienda')"
+                    class="w-full sm:flex-1 gold-btn-gradient py-3 px-5 rounded-full text-xs sm:text-sm font-extrabold tracking-wider uppercase flex flex-col items-center justify-center gap-0.5 shadow-xl">
+                    <span class="inline-flex items-center gap-1.5">
+                        <span>VER LA TIENDA</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 stroke-[2.5]"></i>
+                    </span>
+                    <span class="text-[9px] sm:text-[10px] font-bold tracking-[0.16em] opacity-90">TECNOLOGÍA</span>
+                </button>
+
+                <button
+                    type="button"
+                    onclick="showView('perfumes')"
+                    class="w-full sm:flex-1 gold-outline-btn py-3.5 px-5 rounded-full text-xs sm:text-sm font-extrabold tracking-wider uppercase flex items-center justify-center gap-2">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-ds-gold stroke-[2.2]"></i>
+                    <span>PERFUMES</span>
+                </button>
+
+                <a
+                    href="https://wa.me/593988623836"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="w-full sm:flex-1 gold-outline-btn py-3.5 px-5 rounded-full text-xs sm:text-sm font-bold tracking-wider uppercase flex items-center justify-center gap-2">
+                    <i data-lucide="message-circle" class="w-4 h-4 text-ds-gold stroke-[2.2]"></i>
+                    <span>ESCRÍBENOS</span>
+                </a>
+            </div>
+
+            <p class="text-[11px] sm:text-xs text-ds-muted/90 font-light tracking-wide">
+                Calidad premium para tu día a día
+            </p>
+
+            <div class="flex items-center justify-center gap-3">
+                <a
+                    href="https://www.instagram.com/ds.store.premiun?evlk=b3lsZ3RzbnRtZ2Mz&utm_source=qr"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram DS Store"
+                    class="w-10 h-10 rounded-full bg-white/5 hover:bg-ds-gold/20 border border-ds-gold/35 hover:border-ds-goldLight text-ds-goldLight flex items-center justify-center transition-all hover:scale-105 shadow-md">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                </a>
+
+                <a
+                    href="https://www.tiktok.com/@dstech09?_r=1&_t=ZS-9BdDSob88yQ"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="TikTok DS Store"
+                    class="w-10 h-10 rounded-full bg-white/5 hover:bg-ds-gold/20 border border-ds-gold/35 hover:border-ds-goldLight text-ds-goldLight flex items-center justify-center transition-all hover:scale-105 shadow-md">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                    </svg>
+                </a>
+            </div>
+
+            <footer class="pt-3 mt-1 border-t border-white/10 w-full max-w-md text-center text-[#9CA3AF] text-[10px] sm:text-xs">
+                <p>© 2026 DS Store · Todos los derechos reservados · <span class="text-ds-goldLight font-medium">DR WEB</span></p>
+            </footer>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SEGUNDA VISTA: TIENDA / TECNOLOGÍA
+         ========================================================================== -->
+    <main id="tienda" class="hidden relative z-10 flex-1 pt-20 sm:pt-24 pb-24 sm:pb-16 px-2.5 sm:px-6 max-w-5xl mx-auto w-full space-y-3.5 sm:space-y-4">
+        <div class="flex items-center justify-between gap-2">
+            <button
+                type="button"
+                onclick="showView('inicio')"
+                class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-ds-gold/30 text-[11px] sm:text-xs font-medium text-ds-goldLight transition-all">
+                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                <span>Volver al Inicio</span>
+            </button>
+
+            <a
+                href="https://wa.me/593988623836"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-full bg-ds-gold/15 hover:bg-ds-gold/25 border border-ds-gold/40 text-[11px] sm:text-xs font-semibold text-ds-goldLight transition-all">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5 text-ds-gold"></i>
+                <span>Ayuda por WhatsApp</span>
+            </a>
+        </div>
+
+        <div class="liquid-glass-dark rounded-3xl sm:rounded-4xl p-3.5 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+            <div class="space-y-0.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-ds-gold/15 border border-ds-gold/30 text-[10px] font-medium text-ds-goldLight tracking-wider uppercase">
+                    Catálogo Oficial
+                </span>
+                <h2 class="text-base sm:text-xl font-serif font-medium text-white">
+                    Selecciona tus favoritos y arma tu pedido
+                </h2>
+                <p class="text-[11px] sm:text-xs text-ds-muted font-light">
+                    Presiona <strong class="text-ds-goldLight font-medium">+ AGREGAR</strong> en los modelos que desees y finaliza tu pedido abajo.
+                </p>
+            </div>
+            <button type="button" id="quick-add-btn" onclick="openAdminModal('tech')" class="hidden gold-btn-gradient px-4 py-2.5 rounded-full text-xs font-semibold flex items-center gap-1.5 flex-shrink-0">
+                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                <span>Administrar Tecnología</span>
+            </button>
+        </div>
+
+        <!-- Menú desplegable de 3 rayitas para Tecnología -->
+        <div id="category-menu-bar" class="relative flex flex-wrap items-center gap-2 pb-1"></div>
+
+        <!-- Buscador Rápido y Filtro por Estado -->
+        <div id="catalog-pro-toolbar" class="liquid-glass-dark rounded-3xl p-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+            <div class="relative flex-1">
+                <input
+                    type="search"
+                    id="catalog-search-input"
+                    oninput="handleSearchInput(event)"
+                    placeholder="Buscar producto en tecnología..."
+                    class="w-full rounded-full bg-black/45 border border-white/15 focus:border-ds-gold pl-4 pr-9 py-2 text-xs sm:text-sm text-white placeholder-gray-400 focus:outline-none transition-colors"
+                >
+                <span class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-ds-goldLight/80">
+                    <i data-lucide="search" class="w-4 h-4"></i>
+                </span>
+            </div>
+
+            <div class="flex items-center gap-1.5 overflow-x-auto">
+                <button type="button" data-status-filter="Todos" onclick="setStatusFilter('Todos')" class="status-filter-btn px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white/10 border border-ds-gold/40 text-ds-goldLight whitespace-nowrap">Todos</button>
+                <button type="button" data-status-filter="Disponible" onclick="setStatusFilter('Disponible')" class="status-filter-btn px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white/5 hover:bg-white/10 border border-emerald-400/30 text-emerald-300 whitespace-nowrap">Disponible</button>
+                <button type="button" data-status-filter="Próximamente" onclick="setStatusFilter('Próximamente')" class="status-filter-btn px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white/5 hover:bg-white/10 border border-sky-400/30 text-sky-300 whitespace-nowrap">Próximamente</button>
+                <button type="button" data-status-filter="Agotados" onclick="setStatusFilter('Agotados')" class="status-filter-btn px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white/5 hover:bg-white/10 border border-red-400/30 text-red-300 whitespace-nowrap">Agotados</button>
+            </div>
+        </div>
+
+        <section id="catalog-grid" class="grid grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-4 items-stretch"></section>
+
+        <footer class="pt-3 mt-2 border-t border-white/10 text-center text-[#9CA3AF] text-[10px] sm:text-xs">
+            <p>© 2026 DS Store · Todos los derechos reservados · <span class="text-ds-goldLight font-medium">DR WEB</span></p>
+        </footer>
+    </main>
+
+    <!-- ==========================================================================
+         TERCERA VISTA: PERFUMES
+         ========================================================================== -->
+    <main id="perfumes" class="hidden relative z-10 flex-1 pt-20 sm:pt-24 pb-24 sm:pb-16 px-2.5 sm:px-6 max-w-5xl mx-auto w-full space-y-3.5 sm:space-y-4">
+        <div class="flex items-center justify-between gap-2">
+            <button
+                type="button"
+                onclick="showView('inicio')"
+                class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-ds-gold/30 text-[11px] sm:text-xs font-medium text-ds-goldLight transition-all">
+                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                <span>Volver al Inicio</span>
+            </button>
+
+            <a
+                href="https://wa.me/593988623836"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-full bg-ds-gold/15 hover:bg-ds-gold/25 border border-ds-gold/40 text-[11px] sm:text-xs font-semibold text-ds-goldLight transition-all">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5 text-ds-gold"></i>
+                <span>Ayuda por WhatsApp</span>
+            </a>
+        </div>
+
+        <div class="liquid-glass-dark rounded-3xl sm:rounded-4xl p-3.5 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+            <div class="space-y-0.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-ds-gold/15 border border-ds-gold/30 text-[10px] font-medium text-ds-goldLight tracking-wider uppercase">
+                    Colección Exclusiva
+                </span>
+                <h2 class="text-base sm:text-xl font-serif font-medium text-white">
+                    Perfumes Exclusivos DS Store
+                </h2>
+                <p class="text-[11px] sm:text-xs text-ds-muted font-light">
+                    Presiona <strong class="text-ds-goldLight font-medium">+ AGREGAR</strong> en tus fragancias favoritas y arma tu pedido.
+                </p>
+            </div>
+            <button type="button" id="quick-add-perfume-btn" onclick="openAdminModal('perfumes')" class="hidden gold-btn-gradient px-4 py-2.5 rounded-full text-xs font-semibold flex items-center gap-1.5 flex-shrink-0">
+                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                <span>Administrar Perfumes</span>
+            </button>
+        </div>
+
+        <!-- Menú principal con "Todos" y botón de 3 rayitas para secciones de perfumes -->
+        <div id="perfume-menu-bar" class="relative flex flex-wrap items-center gap-2 pb-1"></div>
+
+        <!-- Buscador Rápido de Perfumes -->
+        <div id="perfumes-pro-toolbar" class="liquid-glass-dark rounded-3xl p-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+            <div class="relative flex-1">
+                <input
+                    type="search"
+                    id="perfumes-search-input"
+                    oninput="handleSearchInput(event)"
+                    placeholder="Buscar fragancia o perfume..."
+                    class="w-full rounded-full bg-black/45 border border-white/15 focus:border-ds-gold pl-4 pr-9 py-2 text-xs sm:text-sm text-white placeholder-gray-400 focus:outline-none transition-colors"
+                >
+                <span class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-ds-goldLight/80">
+                    <i data-lucide="search" class="w-4 h-4"></i>
+                </span>
+            </div>
+
+            <div class="flex items-center gap-1.5 overflow-x-auto">
+                <button type="button" data-status-filter="Todos" onclick="setStatusFilter('Todos')" class="status-filter-btn px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white/10 border border-ds-gold/40 text-ds-goldLight whitespace-nowrap">Todos</button>
+                <button type="button" data-status-filter="Disponible" onclick="setStatusFilter('Disponible')" class="status-filter-btn px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white/5 hover:bg-white/10 border border-emerald-400/30 text-emerald-300 whitespace-nowrap">Disponible</button>
+                <button type="button" data-status-filter="Próximamente" onclick="setStatusFilter('Próximamente')" class="status-filter-btn px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white/5 hover:bg-white/10 border border-sky-400/30 text-sky-300 whitespace-nowrap">Próximamente</button>
+                <button type="button" data-status-filter="Agotados" onclick="setStatusFilter('Agotados')" class="status-filter-btn px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white/5 hover:bg-white/10 border border-red-400/30 text-red-300 whitespace-nowrap">Agotados</button>
+            </div>
+        </div>
+
+        <section id="perfumes-grid" class="space-y-6"></section>
+
+        <footer class="pt-3 mt-2 border-t border-white/10 text-center text-[#9CA3AF] text-[10px] sm:text-xs">
+            <p>© 2026 DS Store · Todos los derechos reservados · <span class="text-ds-goldLight font-medium">DR WEB</span></p>
+        </footer>
+    </main>
+
+    <!-- ==========================================================================
+         BARRA INFERIOR FIJA: VER PEDIDO
+         ========================================================================== -->
+    <div id="bottom-order-bar" class="hidden fixed bottom-3 sm:bottom-6 left-0 right-0 z-40 px-2.5 sm:px-6 transition-all duration-300">
+        <div class="max-w-xl mx-auto">
+            <button
+                type="button"
+                onclick="openOrderModal()"
+                class="w-full gold-btn-gradient py-3.5 px-5 rounded-full font-bold text-xs sm:text-sm tracking-wide flex items-center justify-between shadow-2xl">
+                <span class="flex items-center gap-2">
+                    <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                    <span>VER PEDIDO</span>
+                    <span id="bar-item-count" class="bg-ds-black/15 px-2 py-0.5 rounded-full text-[11px] font-extrabold">0 items</span>
+                </span>
+                <span id="bar-total-price" class="font-extrabold text-sm sm:text-base">$0.00</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         MODAL DE PIN DE ADMINISTRADOR (DESDE LA TUERCA)
+         ========================================================================== -->
+    <div id="pin-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="liquid-glass-dark rounded-3xl max-w-xs w-full p-5 space-y-4 border border-ds-gold/45 text-center">
+            <div class="space-y-1">
+                <span class="text-[10px] uppercase tracking-widest text-ds-gold font-bold">Acceso Privado</span>
+                <h3 class="text-base font-serif font-bold gold-text-gradient">PIN Administrador</h3>
+            </div>
+            <input
+                type="password"
+                id="admin-pin-input"
+                inputmode="numeric"
+                placeholder="Ingresa el PIN"
+                onkeydown="if (event.key === 'Enter') verifyPinInput();"
+                class="w-full rounded-full bg-black/50 border border-ds-gold/35 focus:border-ds-gold px-4 py-2.5 text-center text-sm text-white placeholder-gray-400 focus:outline-none"
+            >
+            <div class="flex items-center gap-2">
+                <button
+                    type="button"
+                    onclick="closePinModal()"
+                    class="flex-1 py-2.5 px-3 rounded-full bg-white/10 hover:bg-white/15 text-xs font-semibold text-gray-200">
+                    Cancelar
+                </button>
+                <button
+                    type="button"
+                    onclick="verifyPinInput()"
+                    class="flex-1 py-2.5 px-3 rounded-full gold-btn-gradient text-xs font-extrabold uppercase tracking-wider">
+                    Entrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         PANEL DE ADMINISTRACIÓN COMPLETO
+         ========================================================================== -->
+    <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
+        <div class="liquid-glass-dark rounded-3xl max-w-2xl w-full max-h-[90dvh] flex flex-col border border-ds-gold/45 overflow-hidden">
+            <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between gap-2">
+                <div>
+                    <span class="text-[10px] uppercase tracking-widest text-ds-gold font-bold">Gestión en Tiempo Real</span>
+                    <h3 class="text-lg font-serif font-bold gold-text-gradient">Panel de Administración</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="logoutAdmin()" class="px-3 py-1.5 rounded-full bg-red-500/15 hover:bg-red-500/25 border border-red-400/40 text-xs font-semibold text-red-200">
+                        Cerrar sesión
+                    </button>
+                    <button type="button" onclick="closeAdminModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-4 sm:p-5 overflow-y-auto space-y-5">
+                <div class="flex items-center gap-2">
+                    <button type="button" id="admin-tab-tech" onclick="setAdminTab('tech')" class="px-4 py-2 rounded-full text-xs font-bold gold-btn-gradient">
+                        Tecnología
+                    </button>
+                    <button type="button" id="admin-tab-perfumes" onclick="setAdminTab('perfumes')" class="px-4 py-2 rounded-full text-xs font-bold bg-white/10 text-ds-goldLight border border-ds-gold/30">
+                        Perfumes
+                    </button>
+                </div>
+
+                <form id="admin-product-form" onsubmit="saveAdminProduct(event)" class="bg-black/40 border border-white/10 rounded-2xl p-4 space-y-3">
+                    <input type="hidden" id="admin-edit-id">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[11px] text-gray-300 mb-1">Nombre del producto</label>
+                            <input type="text" id="admin-prod-name" required placeholder="Ej. AirPods Pro" class="w-full rounded-xl bg-black/60 border border-white/15 px-3 py-2 text-xs text-white focus:border-ds-gold focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-gray-300 mb-1">Categoría / Sección</label>
+                            <select id="admin-prod-category" required class="w-full rounded-xl bg-black/60 border border-white/15 px-3 py-2 text-xs text-white focus:border-ds-gold focus:outline-none">
+                                <option value="Audífonos">Audífonos</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-gray-300 mb-1">Precio (USD)</label>
+                            <input type="number" step="0.01" min="0" id="admin-prod-price" required placeholder="35.00" class="w-full rounded-xl bg-black/60 border border-white/15 px-3 py-2 text-xs text-white focus:border-ds-gold focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-gray-300 mb-1">Estado</label>
+                            <select id="admin-prod-status" class="w-full rounded-xl bg-black/60 border border-white/15 px-3 py-2 text-xs text-white focus:border-ds-gold focus:outline-none">
+                                <option value="Disponible">Disponible</option>
+                                <option value="Próximamente">Próximamente</option>
+                                <option value="Agotados">Agotados</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-gray-300 mb-1">Foto del producto (archivo o enlace)</label>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input type="file" id="admin-prod-file" accept="image/*" onchange="handleAdminImageFile(event)" class="w-full sm:w-auto rounded-xl bg-black/60 border border-white/15 px-3 py-1.5 text-[11px] text-gray-200 file:mr-2 file:py-1 file:px-2.5 file:rounded-full file:border-0 file:text-[10px] file:font-bold file:bg-ds-gold file:text-ds-black">
+                            <input type="text" id="admin-prod-image" placeholder="https://... o imagen subida" class="flex-1 rounded-xl bg-black/60 border border-white/15 px-3 py-2 text-xs text-white focus:border-ds-gold focus:outline-none">
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-end gap-2 pt-1">
+                        <button type="button" onclick="resetAdminForm()" class="px-3.5 py-2 rounded-full bg-white/10 text-xs text-gray-200">
+                            Limpiar
+                        </button>
+                        <button type="submit" id="admin-submit-btn" class="px-4 py-2 rounded-full gold-btn-gradient text-xs font-extrabold uppercase tracking-wider">
+                            Guardar Producto
+                        </button>
+                    </div>
+                </form>
+
+                <div class="bg-black/40 border border-white/10 rounded-2xl p-4 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span id="admin-menus-title" class="text-[11px] font-bold uppercase tracking-wider text-ds-goldLight">Menús de Tecnología</span>
+                        <span class="text-[10px] text-ds-muted">Clic para asignar al formulario</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="text" id="admin-new-menu-input" placeholder="Ej. Correas, Parlantes..." onkeydown="if (event.key === 'Enter') { event.preventDefault(); addAdminMenuCategory(); }" class="flex-1 rounded-full bg-black/60 border border-white/15 px-3.5 py-2 text-xs text-white placeholder-gray-400 focus:border-ds-gold focus:outline-none">
+                        <button type="button" onclick="addAdminMenuCategory()" class="px-4 py-2 rounded-full gold-btn-gradient text-xs font-extrabold whitespace-nowrap">
+                            + Agregar Menú
+                        </button>
+                    </div>
+                    <div id="admin-menus-chips" class="flex flex-wrap gap-1.5 pt-1"></div>
+                </div>
+
+                <div id="admin-items-list" class="space-y-2"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         MODAL DEL CARRITO / PEDIDO
+         ========================================================================== -->
+    <div id="order-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
+        <div class="liquid-glass-dark rounded-3xl max-w-md w-full max-h-[92dvh] flex flex-col border border-ds-gold/45 overflow-hidden">
+            <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="shopping-bag" class="w-4 h-4 text-ds-gold"></i>
+                    <h3 class="text-base sm:text-lg font-serif font-bold text-white">Tu Pedido</h3>
+                </div>
+                <button type="button" onclick="closeOrderModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="p-4 sm:p-5 overflow-y-auto space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-ds-goldLight">Productos seleccionados</span>
+                    <button type="button" onclick="clearCartAll()" class="text-xs font-semibold text-red-400 hover:text-red-300">
+                        Vaciar todo
+                    </button>
+                </div>
+
+                <div id="order-items-container" class="space-y-2"></div>
+
+                <div class="border-t border-white/10 pt-3 space-y-2.5">
+                    <span class="block text-[11px] font-bold uppercase tracking-wider text-ds-goldLight">Método de entrega</span>
+
+                    <label onclick="setDeliveryMethod('retiro')" class="flex items-center justify-between gap-3 p-3 rounded-2xl border cursor-pointer transition-all" id="delivery-opt-retiro">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <input type="radio" name="delivery-method" value="retiro" checked class="accent-[#D4AF37] w-4 h-4 flex-shrink-0">
+                            <div class="min-w-0">
+                                <p class="text-xs sm:text-sm font-semibold text-white">Retiro en persona</p>
+                                <p class="text-[11px] text-ds-muted truncate">Coordinamos punto de entrega en Quinindé</p>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[10px] font-bold text-emerald-300 uppercase flex-shrink-0">
+                            Gratis
+                        </span>
+                    </label>
+
+                    <label onclick="setDeliveryMethod('envio')" class="flex items-center justify-between gap-3 p-3 rounded-2xl border cursor-pointer transition-all" id="delivery-opt-envio">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <input type="radio" name="delivery-method" value="envio" class="accent-[#D4AF37] w-4 h-4 flex-shrink-0">
+                            <div class="min-w-0">
+                                <p class="text-xs sm:text-sm font-semibold text-white">Envío a otra ciudad / provincia + $6</p>
+                                <p class="text-[11px] text-ds-muted truncate">Servientrega / Transporte seguro a todo Ecuador</p>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-ds-gold/15 border border-ds-gold/35 text-[10px] font-bold text-ds-goldLight uppercase flex-shrink-0">
+                            Confirmar
+                        </span>
+                    </label>
+                </div>
+
+                <div class="space-y-3 pt-1">
+                    <div>
+                        <label class="block text-xs font-medium text-gray-200 mb-1">Nombre completo *</label>
+                        <input
+                            type="text"
+                            id="order-customer-name"
+                            placeholder="Ej. Camila Mendoza"
+                            class="w-full rounded-2xl bg-white/5 border border-white/15 focus:border-ds-gold px-4 py-2.5 text-xs sm:text-sm text-white placeholder-gray-400 focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-gray-200 mb-1">Dirección / Ciudad / Referencia *</label>
+                        <input
+                            type="text"
+                            id="order-customer-address"
+                            placeholder="Ej. Quinindé, centro / Retiro sin costo"
+                            class="w-full rounded-2xl bg-white/5 border border-white/15 focus:border-ds-gold px-4 py-2.5 text-xs sm:text-sm text-white placeholder-gray-400 focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-gray-200 mb-1">Notas (preferencias, color o dudas)</label>
+                        <textarea
+                            id="order-customer-notes"
+                            rows="2"
+                            placeholder="Escribe aquí cualquier detalle adicional..."
+                            class="w-full rounded-2xl bg-white/5 border border-white/15 focus:border-ds-gold px-4 py-2.5 text-xs sm:text-sm text-white placeholder-gray-400 focus:outline-none resize-none"></textarea>
+                    </div>
+                </div>
+
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 space-y-1.5">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-ds-muted">Envío</span>
+                        <span id="order-shipping-label" class="font-bold text-emerald-300 uppercase">GRATIS</span>
+                    </div>
+                    <div class="flex items-center justify-between pt-1">
+                        <span class="text-xs sm:text-sm font-semibold text-white">Total a pagar</span>
+                        <span id="order-modal-total" class="text-lg sm:text-xl font-extrabold gold-text-gradient">$0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 border-t border-white/10 bg-black/30">
+                <button type="button" onclick="sendOrderToWhatsApp()" class="w-full py-3.5 rounded-full gold-btn-gradient text-xs sm:text-sm font-extrabold uppercase tracking-wider flex items-center justify-center gap-2">
+                    <i data-lucide="message-circle" class="w-4 h-4 stroke-[2.3]"></i>
+                    <span>ENVIAR PEDIDO POR WHATSAPP</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         JAVASCRIPT PRINCIPAL
+         ========================================================================== -->
+    <script>
+        const ADMIN_PIN = "2026";
+        const WHATSAPP_NUMBER = "593988623836";
+        const SHIPPING_COST = 6;
+
+        const DEFAULT_TECH_PRODUCTS = [
+            {
+                id: "tech-1",
+                name: "AirPods Pro 2",
+                category: "Audífonos",
+                price: 25.00,
+                status: "Disponible",
+                image: "https://placehold.co/600x600/121216/D4AF37?text=AirPods+Pro+2"
+            },
+            {
+                id: "tech-2",
+                name: "Apple Watch Series 9",
+                category: "Apple Watch",
+                price: 45.00,
+                status: "Disponible",
+                image: "https://placehold.co/600x600/121216/D4AF37?text=Apple+Watch+S9"
+            },
+            {
+                id: "tech-3",
+                name: "Reloj Luxury Gold",
+                category: "Reloj",
+                price: 38.00,
+                status: "Disponible",
+                image: "https://placehold.co/600x600/121216/D4AF37?text=Reloj+Luxury"
+            },
+            {
+                id: "tech-4",
+                name: "Cargador MagSafe Rápido",
+                category: "Accesorios",
+                price: 18.00,
+                status: "Disponible",
+                image: "https://placehold.co/600x600/121216/D4AF37?text=MagSafe+20W"
+            }
+        ];
+
+        const DEFAULT_PERFUME_PRODUCTS = [
+            {
+                id: "perf-1",
+                name: "Lattafa Khamrah 100ml",
+                category: "Árabes",
+                price: 42.00,
+                status: "Disponible",
+                image: "https://placehold.co/600x600/121216/D4AF37?text=Khamrah+100ml"
+            },
+            {
+                id: "perf-2",
+                name: "Club de Nuit Intense Man",
+                category: "Árabes",
+                price: 45.00,
+                status: "Disponible",
+                image: "https://placehold.co/600x600/121216/D4AF37?text=Club+de+Nuit"
+            },
+            {
+                id: "perf-3",
+                name: "Valentino Born in Roma",
+                category: "Diseñador",
+                price: 95.00,
+                status: "Disponible",
+                image: "https://placehold.co/600x600/121216/D4AF37?text=Valentino+Uomo"
+            }
+        ];
+
+        const storeState = {
+            activeView: "inicio",
+            activeTechCategory: "Audífonos",
+            activePerfumeCategory: "Todos",
+            searchQuery: "",
+            statusFilter: "Todos",
+            techMenuOpen: false,
+            perfumeMenuOpen: false,
+            isAdmin: false,
+            adminTab: "tech",
+            deliveryMethod: "retiro",
+            techMenus: JSON.parse(localStorage.getItem("ds_tech_menus") || "null") || ["Audífonos", "Reloj", "Apple Watch", "Accesorios", "Correas"],
+            perfumeMenus: JSON.parse(localStorage.getItem("ds_perfume_menus") || "null") || ["Árabes", "Diseñador", "Decants"],
+            techProducts: JSON.parse(localStorage.getItem("ds_tech_products") || "null") || DEFAULT_TECH_PRODUCTS,
+            perfumeProducts: JSON.parse(localStorage.getItem("ds_perfume_products") || "null") || DEFAULT_PERFUME_PRODUCTS,
+            cart: JSON.parse(localStorage.getItem("ds_cart") || "[]")
+        };
+
+        function persistStore() {
+            try {
+                localStorage.setItem("ds_tech_menus", JSON.stringify(storeState.techMenus));
+                localStorage.setItem("ds_perfume_menus", JSON.stringify(storeState.perfumeMenus));
+                localStorage.setItem("ds_tech_products", JSON.stringify(storeState.techProducts));
+                localStorage.setItem("ds_perfume_products", JSON.stringify(storeState.perfumeProducts));
+                localStorage.setItem("ds_cart", JSON.stringify(storeState.cart));
+            } catch (err) {
+                console.warn("Error guardando datos locales:", err);
+            }
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            const toastMsg = document.getElementById("toast-msg");
+            if (!toast || !toastMsg) return;
+            toastMsg.textContent = msg;
+            toast.classList.remove("opacity-0", "-translate-y-4");
+            toast.classList.add("opacity-100", "translate-y-0");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add("opacity-0", "-translate-y-4");
+                toast.classList.remove("opacity-100", "translate-y-0");
+            }, 2200);
+        }
+
+        function showView(viewId) {
+            storeState.activeView = viewId;
+            storeState.techMenuOpen = false;
+            storeState.perfumeMenuOpen = false;
+
+            const views = ["inicio", "tienda", "perfumes"];
+            views.forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.classList.toggle("hidden", id !== viewId);
+                }
+            });
+
+            renderAll();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function toggleTechCategoryMenu(ev) {
+            if (ev) {
+                ev.preventDefault();
+                ev.stopPropagation();
+            }
+            storeState.techMenuOpen = !storeState.techMenuOpen;
+            storeState.perfumeMenuOpen = false;
+            renderCatalog();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function selectTechCategoryFromMenu(cat, ev) {
+            if (ev) {
+                ev.preventDefault();
+                ev.stopPropagation();
+            }
+            storeState.activeTechCategory = cat;
+            storeState.techMenuOpen = false;
+            renderCatalog();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function togglePerfumeCategoryMenu(ev) {
+            if (ev) {
+                ev.preventDefault();
+                ev.stopPropagation();
+            }
+            storeState.perfumeMenuOpen = !storeState.perfumeMenuOpen;
+            storeState.techMenuOpen = false;
+            renderPerfumes();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function selectPerfumeCategoryFromMenu(cat, ev) {
+            if (ev) {
+                ev.preventDefault();
+                ev.stopPropagation();
+            }
+            storeState.activePerfumeCategory = cat;
+            storeState.perfumeMenuOpen = false;
+            renderPerfumes();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        document.addEventListener("click", (event) => {
+            const target = event.target;
+            if (!target.closest("#category-menu-bar") && !target.closest("#perfume-menu-bar")) {
+                if (storeState.techMenuOpen || storeState.perfumeMenuOpen) {
+                    storeState.techMenuOpen = false;
+                    storeState.perfumeMenuOpen = false;
+                    renderCatalog();
+                    renderPerfumes();
+                    if (window.lucide) lucide.createIcons();
+                }
+            }
+        });
+
+        function handleSearchInput(ev) {
+            storeState.searchQuery = String((ev && ev.target && ev.target.value) || "").trim().toLowerCase();
+            renderCatalog();
+            renderPerfumes();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function setStatusFilter(status) {
+            storeState.statusFilter = status;
+            document.querySelectorAll(".status-filter-btn").forEach((btn) => {
+                const active = btn.getAttribute("data-status-filter") === status;
+                btn.classList.toggle("bg-white/15", active);
+                btn.classList.toggle("border-ds-gold", active);
+            });
+            renderCatalog();
+            renderPerfumes();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function filterProducts(list, activeCat) {
+            return list.filter((item) => {
+                const matchCat = !activeCat || activeCat === "Todos" || (item.category || "") === activeCat;
+                const matchStatus = storeState.statusFilter === "Todos" || (item.status || "Disponible") === storeState.statusFilter;
+                const q = storeState.searchQuery;
+                const matchSearch = !q ||
+                    String(item.name || "").toLowerCase().includes(q) ||
+                    String(item.category || "").toLowerCase().includes(q);
+                return matchCat && matchStatus && matchSearch;
+            });
+        }
+
+        function buildProductCardHTML(product) {
+            const safeName = String(product.name || "Producto").replace(/'/g, "\\'");
+            const priceNum = Number(product.price || 0);
+            const status = product.status || "Disponible";
+            const imgSrc = product.image || `https://placehold.co/600x600/121216/D4AF37?text=${encodeURIComponent(product.name || "DS Store")}`;
+            const statusBadgeClass = status === "Disponible"
+                ? "bg-emerald-500/15 text-emerald-300 border-emerald-400/30"
+                : status === "Próximamente"
+                    ? "bg-sky-500/15 text-sky-300 border-sky-400/30"
+                    : "bg-red-500/15 text-red-300 border-red-400/30";
+
+            return `
+                <article class="product-glass-card rounded-3xl p-2.5 sm:p-4 flex flex-col justify-between gap-2.5">
+                    <div class="space-y-2">
+                        <div class="aspect-square rounded-2xl overflow-hidden bg-black/50 border border-white/10">
+                            <img src="${imgSrc}" alt="${product.name}" onerror="this.src='https://placehold.co/600x600/121216/D4AF37?text=DS+Store'" class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-[10px] uppercase tracking-wider text-ds-goldLight/80 truncate">${product.category || "General"}</span>
+                            <span class="text-[9px] px-2 py-0.5 rounded-full border ${statusBadgeClass} whitespace-nowrap">${status}</span>
+                        </div>
+                        <h3 class="text-xs sm:text-sm font-semibold text-white line-clamp-2 leading-snug">${product.name}</h3>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 pt-1">
+                        <span class="text-sm sm:text-base font-extrabold gold-text-gradient">$${priceNum.toFixed(2)}</span>
+                        <button
+                            type="button"
+                            onclick="addToCart('${product.id}', '${safeName}', ${priceNum})"
+                            class="px-3 py-1.5 rounded-full gold-btn-gradient text-[10px] sm:text-xs font-extrabold uppercase tracking-wider flex items-center gap-1">
+                            <span>+ AGREGAR</span>
+                        </button>
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderCatalog() {
+            const menuBar = document.getElementById("category-menu-bar");
+            const grid = document.getElementById("catalog-grid");
+            if (!menuBar || !grid) return;
+
+            const baseCategories = [...storeState.techMenus];
+            const extraCategories = storeState.techProducts
+                .map((p) => p.category)
+                .filter((c) => c && c !== "Todos" && !baseCategories.includes(c));
+            const categories = [...baseCategories, ...new Set(extraCategories)];
+            const currentCat = storeState.activeTechCategory;
+
+            const optionsHTML = categories
+                .map((cat) => {
+                    const isSelected = currentCat === cat;
+                    return `<button type="button" onclick="selectTechCategoryFromMenu('${cat.replace(/'/g, "\\'")}', event)" class="w-full text-left px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors ${isSelected ? "gold-btn-gradient" : "text-gray-200 hover:bg-white/10"}">${cat}</button>`;
+                })
+                .join("");
+
+            const dropdownHTML = storeState.techMenuOpen
+                ? `<div onclick="event.stopPropagation()" class="ds-menu-dropdown absolute left-0 top-full mt-2 z-30 min-w-[210px] liquid-glass-dark rounded-2xl p-2 border border-ds-gold/40 space-y-1 shadow-2xl">${optionsHTML}</div>`
+                : "";
+
+            menuBar.innerHTML = `
+                <button type="button" onclick="toggleTechCategoryMenu(event)" aria-label="Menú de tecnología" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full liquid-glass-dark border border-ds-gold/40 text-xs font-bold text-ds-goldLight hover:border-ds-gold">
+                    <i data-lucide="menu" class="w-4 h-4 text-ds-gold"></i>
+                    <span>${currentCat || "Menú"}</span>
+                </button>
+                ${dropdownHTML}
+            `;
+
+            const items = filterProducts(storeState.techProducts, currentCat);
+            if (!items.length) {
+                grid.innerHTML = `<p class="col-span-2 md:col-span-3 text-center text-xs sm:text-sm text-ds-muted py-10">No hay productos que coincidan con el filtro.</p>`;
+                return;
+            }
+
+            grid.innerHTML = items.map((p) => buildProductCardHTML(p)).join("");
+        }
+
+        function renderPerfumes() {
+            const menuBar = document.getElementById("perfume-menu-bar");
+            const grid = document.getElementById("perfumes-grid");
+            if (!menuBar || !grid) return;
+
+            const perfumeCategories = [...new Set([
+                ...storeState.perfumeMenus,
+                ...storeState.perfumeProducts.map((p) => p.category || "Exclusivos")
+            ])];
+            const currentCat = storeState.activePerfumeCategory;
+
+            const optionsHTML = perfumeCategories
+                .map((cat) => {
+                    const isSelected = currentCat === cat;
+                    return `<button type="button" onclick="selectPerfumeCategoryFromMenu('${cat.replace(/'/g, "\\'")}', event)" class="w-full text-left px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors ${isSelected ? "gold-btn-gradient" : "text-gray-200 hover:bg-white/10"}">${cat}</button>`;
+                })
+                .join("");
+
+            const dropdownHTML = storeState.perfumeMenuOpen
+                ? `<div onclick="event.stopPropagation()" class="ds-menu-dropdown absolute left-20 top-full mt-2 z-30 min-w-[210px] liquid-glass-dark rounded-2xl p-2 border border-ds-gold/40 space-y-1 shadow-2xl">${optionsHTML}</div>`
+                : "";
+
+            menuBar.innerHTML = `
+                <button type="button" onclick="selectPerfumeCategoryFromMenu('Todos', event)" class="px-4 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider transition-all ${currentCat === "Todos" ? "gold-btn-gradient" : "liquid-glass-dark text-ds-goldLight border border-ds-gold/35 hover:border-ds-gold"}">
+                    Todos
+                </button>
+                <button type="button" onclick="togglePerfumeCategoryMenu(event)" aria-label="Menú de perfumes" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full liquid-glass-dark border border-ds-gold/40 text-xs font-bold text-ds-goldLight hover:border-ds-gold">
+                    <i data-lucide="menu" class="w-4 h-4 text-ds-gold"></i>
+                    <span>${currentCat === "Todos" ? "Secciones" : currentCat}</span>
+                </button>
+                ${dropdownHTML}
+            `;
+
+            const items = filterProducts(storeState.perfumeProducts, currentCat);
+            if (!items.length) {
+                grid.innerHTML = `<p class="text-center text-xs sm:text-sm text-ds-muted py-10">No hay fragancias que coincidan con el filtro.</p>`;
+                return;
+            }
+
+            const grouped = {};
+            items.forEach((p) => {
+                const sec = p.category || "Exclusivos";
+                if (!grouped[sec]) grouped[sec] = [];
+                grouped[sec].push(p);
+            });
+
+            grid.innerHTML = Object.entries(grouped)
+                .map(([secName, secItems]) => `
+                    <div class="space-y-3">
+                        <h3 class="text-sm sm:text-base font-serif font-semibold gold-text-gradient">${secName}</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-4 items-stretch">
+                            ${secItems.map((p) => buildProductCardHTML(p)).join("")}
+                        </div>
+                    </div>
+                `)
+                .join("");
+        }
+
+        function addToCart(id, name, price) {
+            const existing = storeState.cart.find((item) => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                storeState.cart.push({ id, name, price: Number(price || 0), qty: 1 });
+            }
+            persistStore();
+            updateCartBar();
+            showToast(`Agregado: ${name}`);
+        }
+
+        function changeCartQty(id, delta) {
+            const item = storeState.cart.find((i) => i.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                storeState.cart = storeState.cart.filter((i) => i.id !== id);
+            }
+            persistStore();
+            updateCartBar();
+            renderOrderModalItems();
+        }
+
+        function updateCartBar() {
+            const totalItems = storeState.cart.reduce((sum, i) => sum + i.qty, 0);
+            const totalPrice = storeState.cart.reduce((sum, i) => sum + (i.qty * Number(i.price || 0)), 0);
+
+            const headerCount = document.getElementById("header-cart-count");
+            const barCount = document.getElementById("bar-item-count");
+            const barTotal = document.getElementById("bar-total-price");
+            const bottomBar = document.getElementById("bottom-order-bar");
+
+            if (headerCount) headerCount.textContent = String(totalItems);
+            if (barCount) barCount.textContent = `${totalItems} ${totalItems === 1 ? "item" : "items"}`;
+            if (barTotal) barTotal.textContent = `$${totalPrice.toFixed(2)}`;
+
+            if (bottomBar) {
+                const inCatalogView = storeState.activeView === "tienda" || storeState.activeView === "perfumes";
+                if (totalItems > 0 && inCatalogView) {
+                    bottomBar.classList.remove("hidden");
+                } else {
+                    bottomBar.classList.add("hidden");
+                }
+            }
+        }
+
+        function openOrderModal() {
+            setDeliveryMethod(storeState.deliveryMethod || "retiro");
+            renderOrderModalItems();
+            document.getElementById("order-modal")?.classList.remove("hidden");
+            document.documentElement.style.overflow = "hidden";
+            document.body.style.overflow = "hidden";
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeOrderModal() {
+            document.getElementById("order-modal")?.classList.add("hidden");
+            const anyModalOpen = !document.getElementById("pin-modal")?.classList.contains("hidden") ||
+                !document.getElementById("admin-modal")?.classList.contains("hidden");
+            if (!anyModalOpen) {
+                document.documentElement.style.overflow = "";
+                document.body.style.overflow = "";
+            }
+        }
+
+        function setDeliveryMethod(method) {
+            storeState.deliveryMethod = method === "envio" ? "envio" : "retiro";
+            const retiroOpt = document.getElementById("delivery-opt-retiro");
+            const envioOpt = document.getElementById("delivery-opt-envio");
+            const radioRetiro = document.querySelector('input[name="delivery-method"][value="retiro"]');
+            const radioEnvio = document.querySelector('input[name="delivery-method"][value="envio"]');
+
+            if (radioRetiro) radioRetiro.checked = storeState.deliveryMethod === "retiro";
+            if (radioEnvio) radioEnvio.checked = storeState.deliveryMethod === "envio";
+
+            if (retiroOpt) {
+                const activeRetiro = storeState.deliveryMethod === "retiro";
+                retiroOpt.classList.toggle("border-ds-gold", activeRetiro);
+                retiroOpt.classList.toggle("bg-ds-gold/10", activeRetiro);
+                retiroOpt.classList.toggle("border-white/10", !activeRetiro);
+            }
+            if (envioOpt) {
+                const activeEnvio = storeState.deliveryMethod === "envio";
+                envioOpt.classList.toggle("border-ds-gold", activeEnvio);
+                envioOpt.classList.toggle("bg-ds-gold/10", activeEnvio);
+                envioOpt.classList.toggle("border-white/10", !activeEnvio);
+            }
+
+            updateOrderModalTotals();
+        }
+
+        function updateOrderModalTotals() {
+            const subtotal = storeState.cart.reduce((sum, item) => sum + (item.qty * Number(item.price || 0)), 0);
+            const shipping = (storeState.cart.length > 0 && storeState.deliveryMethod === "envio") ? SHIPPING_COST : 0;
+            const total = subtotal + shipping;
+
+            const shippingLabel = document.getElementById("order-shipping-label");
+            const totalEl = document.getElementById("order-modal-total");
+
+            if (shippingLabel) {
+                if (shipping > 0) {
+                    shippingLabel.textContent = `$${shipping.toFixed(2)}`;
+                    shippingLabel.className = "font-bold text-ds-goldLight";
+                } else {
+                    shippingLabel.textContent = "GRATIS";
+                    shippingLabel.className = "font-bold text-emerald-300 uppercase";
+                }
+            }
+            if (totalEl) {
+                totalEl.textContent = `$${total.toFixed(2)}`;
+            }
+        }
+
+        function clearCartAll() {
+            storeState.cart = [];
+            persistStore();
+            updateCartBar();
+            renderOrderModalItems();
+            showToast("Carrito vaciado");
+        }
+
+        function getProductImageById(id) {
+            const all = [...storeState.techProducts, ...storeState.perfumeProducts];
+            const found = all.find((p) => p.id === id);
+            return found?.image || "https://placehold.co/120x120/121216/D4AF37?text=DS";
+        }
+
+        function renderOrderModalItems() {
+            const container = document.getElementById("order-items-container");
+            if (!container) return;
+
+            if (!storeState.cart.length) {
+                container.innerHTML = `<p class="text-xs text-ds-muted text-center py-6 bg-white/5 rounded-2xl border border-white/10">Tu carrito está vacío.</p>`;
+                updateOrderModalTotals();
+                return;
+            }
+
+            container.innerHTML = storeState.cart
+                .map((item) => {
+                    const imgSrc = getProductImageById(item.id);
+                    const lineTotal = (item.qty * Number(item.price || 0)).toFixed(2);
+                    return `
+                        <div class="flex items-center justify-between gap-3 bg-white/5 border border-white/10 rounded-2xl p-2.5">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <img src="${imgSrc}" alt="${item.name}" onerror="this.src='https://placehold.co/120x120/121216/D4AF37?text=DS'" class="w-11 h-11 rounded-xl object-cover bg-black/50 border border-white/10 flex-shrink-0">
+                                <div class="min-w-0">
+                                    <p class="text-xs sm:text-sm font-semibold text-white truncate">${item.name}</p>
+                                    <p class="text-[11px] text-ds-goldLight font-semibold">$${lineTotal}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1.5 flex-shrink-0">
+                                <button type="button" onclick="changeCartQty('${item.id}', -1)" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-xs flex items-center justify-center">-</button>
+                                <span class="w-5 text-center text-xs font-bold text-white">${item.qty}</span>
+                                <button type="button" onclick="changeCartQty('${item.id}', 1)" class="w-7 h-7 rounded-full gold-btn-gradient font-extrabold text-xs flex items-center justify-center">+</button>
+                            </div>
+                        </div>
+                    `;
+                })
+                .join("");
+
+            updateOrderModalTotals();
+        }
+
+        function sendOrderToWhatsApp() {
+            if (!storeState.cart.length) {
+                showToast("Agrega al menos un producto");
+                return;
+            }
+
+            const name = String(document.getElementById("order-customer-name")?.value || "").trim();
+            const address = String(document.getElementById("order-customer-address")?.value || "").trim();
+            const notes = String(document.getElementById("order-customer-notes")?.value || "").trim();
+
+            if (!name) {
+                showToast("Ingresa tu nombre completo");
+                document.getElementById("order-customer-name")?.focus();
+                return;
+            }
+            if (!address) {
+                showToast("Ingresa tu dirección / ciudad / referencia");
+                document.getElementById("order-customer-address")?.focus();
+                return;
+            }
+
+            const subtotal = storeState.cart.reduce((sum, item) => sum + (item.qty * Number(item.price || 0)), 0);
+            const shipping = storeState.deliveryMethod === "envio" ? SHIPPING_COST : 0;
+            const total = subtotal + shipping;
+            const deliveryLabel = storeState.deliveryMethod === "envio"
+                ? `Envío a otra ciudad / provincia (+$${SHIPPING_COST.toFixed(2)})`
+                : "Retiro en persona (Gratis - Quinindé)";
+
+            const itemsText = storeState.cart
+                .map((item) => `• ${item.qty}x ${item.name} — $${(item.qty * Number(item.price || 0)).toFixed(2)}`)
+                .join("\n");
+
+            const message = [
+                "*NUEVO PEDIDO — DS STORE*",
+                "",
+                "*Productos:*",
+                itemsText,
+                "",
+                `*Entrega:* ${deliveryLabel}`,
+                `*Envío:* ${shipping > 0 ? `$${shipping.toFixed(2)}` : "GRATIS"}`,
+                `*Total a pagar:* $${total.toFixed(2)}`,
+                "",
+                `*Cliente:* ${name}`,
+                `*Dirección / Ciudad:* ${address}`,
+                notes ? `*Notas:* ${notes}` : ""
+            ].filter(Boolean).join("\n");
+
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(url, "_blank", "noopener,noreferrer");
+        }
+
+        function openPinModal() {
+            const modal = document.getElementById("pin-modal");
+            const input = document.getElementById("admin-pin-input");
+            if (modal) modal.classList.remove("hidden");
+            document.documentElement.style.overflow = "hidden";
+            document.body.style.overflow = "hidden";
+            if (input) {
+                input.value = "";
+                setTimeout(() => input.focus(), 50);
+            }
+        }
+
+        function closePinModal() {
+            document.getElementById("pin-modal")?.classList.add("hidden");
+            const anyModalOpen = !document.getElementById("order-modal")?.classList.contains("hidden") ||
+                !document.getElementById("admin-modal")?.classList.contains("hidden");
+            if (!anyModalOpen) {
+                document.documentElement.style.overflow = "";
+                document.body.style.overflow = "";
+            }
+        }
+
+        function verifyPinInput() {
+            const input = document.getElementById("admin-pin-input");
+            const pin = String((input && input.value) || "").trim();
+            if (pin === ADMIN_PIN) {
+                storeState.isAdmin = true;
+                closePinModal();
+                syncAdminUI();
+                openAdminModal(storeState.adminTab || "tech");
+                showToast("Acceso concedido");
+            } else {
+                showToast("PIN incorrecto");
+                if (input) {
+                    input.value = "";
+                    input.focus();
+                }
+            }
+        }
+
+        function openAdminModal(tab) {
+            if (!storeState.isAdmin) {
+                openPinModal();
+                return;
+            }
+            if (tab) storeState.adminTab = tab;
+            setAdminTab(storeState.adminTab || "tech");
+            document.getElementById("admin-modal")?.classList.remove("hidden");
+            document.documentElement.style.overflow = "hidden";
+            document.body.style.overflow = "hidden";
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeAdminModal() {
+            document.getElementById("admin-modal")?.classList.add("hidden");
+            const anyModalOpen = !document.getElementById("order-modal")?.classList.contains("hidden") ||
+                !document.getElementById("pin-modal")?.classList.contains("hidden");
+            if (!anyModalOpen) {
+                document.documentElement.style.overflow = "";
+                document.body.style.overflow = "";
+            }
+        }
+
+        function logoutAdmin() {
+            storeState.isAdmin = false;
+            closeAdminModal();
+            syncAdminUI();
+            showToast("Sesión cerrada");
+        }
+
+        function syncAdminUI() {
+            document.getElementById("quick-add-btn")?.classList.toggle("hidden", !storeState.isAdmin);
+            document.getElementById("quick-add-perfume-btn")?.classList.toggle("hidden", !storeState.isAdmin);
+        }
+
+        function setAdminTab(tab) {
+            storeState.adminTab = tab;
+            const techBtn = document.getElementById("admin-tab-tech");
+            const perfBtn = document.getElementById("admin-tab-perfumes");
+
+            if (techBtn && perfBtn) {
+                if (tab === "tech") {
+                    techBtn.className = "px-4 py-2 rounded-full text-xs font-bold gold-btn-gradient";
+                    perfBtn.className = "px-4 py-2 rounded-full text-xs font-bold bg-white/10 text-ds-goldLight border border-ds-gold/30";
+                } else {
+                    perfBtn.className = "px-4 py-2 rounded-full text-xs font-bold gold-btn-gradient";
+                    techBtn.className = "px-4 py-2 rounded-full text-xs font-bold bg-white/10 text-ds-goldLight border border-ds-gold/30";
+                }
+            }
+            resetAdminForm();
+            renderAdminMenusPanel();
+            renderAdminItemsList();
+        }
+
+        function resetAdminForm() {
+    const menus = storeState.adminTab === "tech" ? storeState.techMenus : storeState.perfumeMenus;
+    const defaultCat = menus[0] || (storeState.adminTab === "tech" ? "Audífonos" : "Árabes");
+    document.getElementById("admin-edit-id").value = "";
+    document.getElementById("admin-prod-name").value = "";
+    renderAdminMenusPanel();
+    const catSelect = document.getElementById("admin-prod-category");
+    if (catSelect) catSelect.value = defaultCat;
+    document.getElementById("admin-prod-price").value = "";
+            document.getElementById("admin-prod-status").value = "Disponible";
+            document.getElementById("admin-prod-image").value = "";
+            const fileInput = document.getElementById("admin-prod-file");
+            if (fileInput) fileInput.value = "";
+            const submitBtn = document.getElementById("admin-submit-btn");
+            if (submitBtn) submitBtn.textContent = "Guardar Producto";
+        }
+
+        function syncAdminCategorySelect(value) {
+            const selectEl = document.getElementById("admin-prod-category-select");
+            if (!selectEl) return;
+            const exists = Array.from(selectEl.options).some((opt) => opt.value === value);
+            selectEl.value = exists ? value : "";
+        }
+
+        function handleAdminImageFile(ev) {
+            const file = ev && ev.target && ev.target.files && ev.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                const imageInput = document.getElementById("admin-prod-image");
+                if (imageInput && typeof reader.result === "string") {
+                    imageInput.value = reader.result;
+                    showToast("Foto cargada");
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function addAdminMenuCategory() {
+            const input = document.getElementById("admin-new-menu-input");
+            const menuName = String((input && input.value) || "").trim();
+            if (!menuName) {
+                showToast("Escribe el nombre del menú");
+                return;
+            }
+            const menus = storeState.adminTab === "tech" ? storeState.techMenus : storeState.perfumeMenus;
+            if (!menus.includes(menuName)) {
+                menus.push(menuName);
+            }
+            document.getElementById("admin-prod-category").value = menuName;
+            syncAdminCategorySelect(menuName);
+            if (storeState.adminTab === "tech") {
+                storeState.activeTechCategory = menuName;
+            }
+            input.value = "";
+            persistStore();
+            renderAdminMenusPanel();
+            renderAll();
+            showToast(`Menú "${menuName}" agregado`);
+        }
+
+        function removeAdminMenuCategory(menuName) {
+            if (storeState.adminTab === "tech") {
+                storeState.techMenus = storeState.techMenus.filter((m) => m !== menuName);
+                if (storeState.activeTechCategory === menuName) {
+                    storeState.activeTechCategory = storeState.techMenus[0] || "Audífonos";
+                }
+            } else {
+                storeState.perfumeMenus = storeState.perfumeMenus.filter((m) => m !== menuName);
+                if (storeState.activePerfumeCategory === menuName) {
+                    storeState.activePerfumeCategory = "Todos";
+                }
+            }
+            persistStore();
+            renderAdminMenusPanel();
+            renderAll();
+            showToast(`Menú "${menuName}" eliminado`);
+        }
+
+        function renderAdminMenusPanel() {
+    const titleEl = document.getElementById("admin-menus-title");
+    const chipsEl = document.getElementById("admin-menus-chips");
+    const catSelectEl = document.getElementById("admin-prod-category");
+    if (!chipsEl) return;
+
+    const menus = storeState.adminTab === "tech" ? storeState.techMenus : storeState.perfumeMenus;
+    if (titleEl) {
+        titleEl.textContent = storeState.adminTab === "tech" ? "Menús de Tecnología" : "Menús de Perfumes";
+    }
+    if (catSelectEl) {
+        const currentVal = catSelectEl.value;
+        catSelectEl.innerHTML = menus
+            .map((m) => `<option value="${m}" ${m === currentVal ? "selected" : ""}>${m}</option>`)
+            .join("");
+        if (!menus.includes(catSelectEl.value) && menus[0]) {
+            catSelectEl.value = menus[0];
+        }
+    }
+
+    chipsEl.innerHTML = menus
+        .map((m) => `
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-ds-gold/30 text-xs text-ds-goldLight">
+                <button type="button" onclick="const sel = document.getElementById('admin-prod-category'); if (sel) sel.value='${m.replace(/'/g, "\\'")}'; showToast('Categoría: ${m.replace(/'/g, "\\'")}');" class="font-semibold">${m}</button>
+                <button type="button" onclick="removeAdminMenuCategory('${m.replace(/'/g, "\\'")}')" class="text-red-300 hover:text-red-100 font-bold">×</button>
+            </span>
+        `)
+        .join("");
+}
+
+function saveAdminProduct(ev) {
+    ev.preventDefault();
+    const editId = document.getElementById("admin-edit-id").value.trim();
+    const name = document.getElementById("admin-prod-name").value.trim();
+    const category = document.getElementById("admin-prod-category").value.trim() || "General";
+    const price = Number(document.getElementById("admin-prod-price").value || 0);
+            const status = document.getElementById("admin-prod-status").value;
+            const image = document.getElementById("admin-prod-image").value.trim();
+
+            if (!name) return;
+
+            const menus = storeState.adminTab === "tech" ? storeState.techMenus : storeState.perfumeMenus;
+            if (category && !menus.includes(category)) {
+                menus.push(category);
+            }
+
+            const list = storeState.adminTab === "tech" ? storeState.techProducts : storeState.perfumeProducts;
+            if (editId) {
+                const target = list.find((item) => item.id === editId);
+                if (target) {
+                    target.name = name;
+                    target.category = category;
+                    target.price = price;
+                    target.status = status;
+                    if (image) target.image = image;
+                }
+                showToast("Producto actualizado");
+            } else {
+                list.unshift({
+                    id: `${storeState.adminTab}-${Date.now()}`,
+                    name,
+                    category,
+                    price,
+                    status,
+                    image: image || `https://placehold.co/600x600/121216/D4AF37?text=${encodeURIComponent(name)}`
+                });
+                showToast("Producto agregado");
+            }
+
+            persistStore();
+            resetAdminForm();
+            renderAdminMenusPanel();
+            renderAdminItemsList();
+            renderAll();
+        }
+
+        function editAdminProduct(id) {
+    const list = storeState.adminTab === "tech" ? storeState.techProducts : storeState.perfumeProducts;
+    const item = list.find((p) => p.id === id);
+    if (!item) return;
+
+    renderAdminMenusPanel();
+    document.getElementById("admin-edit-id").value = item.id;
+    document.getElementById("admin-prod-name").value = item.name || "";
+    const catSelect = document.getElementById("admin-prod-category");
+    if (catSelect && item.category) {
+        if (!Array.from(catSelect.options).some((opt) => opt.value === item.category)) {
+            const opt = document.createElement("option");
+            opt.value = item.category;
+            opt.textContent = item.category;
+            catSelect.appendChild(opt);
+        }
+        catSelect.value = item.category;
+    }
+    document.getElementById("admin-prod-price").value = item.price || 0;
+            document.getElementById("admin-prod-status").value = item.status || "Disponible";
+            document.getElementById("admin-prod-image").value = item.image || "";
+            document.getElementById("admin-submit-btn").textContent = "Actualizar Producto";
+        }
+
+        function deleteAdminProduct(id) {
+            if (storeState.adminTab === "tech") {
+                storeState.techProducts = storeState.techProducts.filter((p) => p.id !== id);
+            } else {
+                storeState.perfumeProducts = storeState.perfumeProducts.filter((p) => p.id !== id);
+            }
+            persistStore();
+            renderAdminItemsList();
+            renderAll();
+            showToast("Producto eliminado");
+        }
+
+        function renderAdminItemsList() {
+            const container = document.getElementById("admin-items-list");
+            if (!container) return;
+
+            const list = storeState.adminTab === "tech" ? storeState.techProducts : storeState.perfumeProducts;
+            if (!list.length) {
+                container.innerHTML = `<p class="text-xs text-ds-muted text-center py-4">No hay productos en esta sección.</p>`;
+                return;
+            }
+
+            container.innerHTML = list
+                .map((item) => `
+                    <div class="flex items-center justify-between gap-2 bg-white/5 border border-white/10 rounded-xl px-3 py-2">
+                        <div class="min-w-0">
+                            <p class="text-xs font-semibold text-white truncate">${item.name}</p>
+                            <p class="text-[10px] text-ds-goldLight">${item.category} · $${Number(item.price || 0).toFixed(2)} · ${item.status || "Disponible"}</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-shrink-0">
+                            <button type="button" onclick="editAdminProduct('${item.id}')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] text-white">Editar</button>
+                            <button type="button" onclick="deleteAdminProduct('${item.id}')" class="px-2.5 py-1 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-[11px] text-red-200">Eliminar</button>
+                        </div>
+                    </div>
+                `)
+                .join("");
+        }
+
+        function renderAll() {
+            renderCatalog();
+            renderPerfumes();
+            updateCartBar();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            syncAdminUI();
+            renderAll();
+        });
+    </script>
+</body>
+</html>
